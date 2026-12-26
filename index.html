@@ -43,14 +43,26 @@
                     <h2>Projects</h2>
 
                     <div class="project">
+                        <h3>NAV-AID – Intelligent Ambulance Signal Prioritization System</h3>
+                        <p>
+                            An ESP32-based prototype that gives priority to an approaching
+                            ambulance by coordinating traffic signals at a junction.
+                        </p>
+                        <button class="view-btn" type="button" id="openNavaid">
+                            View Project Details
+                        </button>
+                    </div>
+
+                    <div class="project">
                         <h3>Videos in which I worked</h3>
                         <p>
-    Promotional video for Mobile Repairing Book<br>
-    Link:
-    <a href="https://drive.google.com/file/d/1QT4ZZGaksseNLptbH9erj8TUUx4FyH6P/view?usp=sharing" target="_blank">
-        View Video
-    </a>
-</p>
+                            Promotional video for Mobile Repairing Book<br>
+                            Link:
+                            <a href="https://drive.google.com/file/d/1QT4ZZGaksseNLptbH9erj8TUUx4FyH6P/view?usp=sharing"
+                               target="_blank" rel="noopener noreferrer">
+                                View Video
+                            </a>
+                        </p>
                     </div>
                 </div>
 
@@ -103,6 +115,144 @@
     <footer>
         <p>Padmesh | Portfolio Website</p>
     </footer>
+
+
+    <!-- NAV-AID project details modal -->
+    <div class="modal" id="navaidModal" aria-hidden="true">
+        <div class="modal-backdrop" data-close-modal></div>
+        <section class="modal-content" role="dialog" aria-modal="true"
+                 aria-labelledby="navaidTitle" tabindex="-1">
+            <button class="modal-close" type="button" id="closeNavaid"
+                    aria-label="Close project details">&times;</button>
+
+            <p class="modal-eyebrow">EMBEDDED SYSTEMS PROJECT</p>
+            <h2 id="navaidTitle">NAV-AID – Intelligent Ambulance Signal Prioritization System</h2>
+
+            <div class="modal-section">
+                <h3>Project Overview</h3>
+                <p>
+                    NAV-AID is an embedded-system prototype designed to help reduce
+                    delays faced by ambulances at traffic junctions. It communicates
+                    wirelessly between an ambulance unit and a junction controller,
+                    then manages the traffic signal sequence to prioritize the
+                    ambulance's road when an emergency vehicle is approaching.
+                </p>
+            </div>
+
+            <div class="modal-section">
+                <h3>Problem We Aim to Address</h3>
+                <p>
+                    Ambulances can lose valuable time at busy intersections. NAV-AID
+                    explores how wireless communication and intelligent signal control
+                    can help a junction respond to an approaching emergency vehicle.
+                </p>
+            </div>
+
+            <div class="modal-section">
+                <h3>How the Prototype Works</h3>
+                <ul>
+                    <li>The ambulance unit sends its emergency status and travel data
+                        to the junction controller using ESP-NOW.</li>
+                    <li>The junction controller evaluates the received information
+                        and the MissMinutes decision-support output.</li>
+                    <li>The traffic signals transition safely before prioritizing
+                        the ambulance's road.</li>
+                    <li>Junction alerts and status information indicate the system's
+                        current operating state.</li>
+                </ul>
+                <p class="modal-note">
+                    During prototype testing, distance and speed inputs can be
+                    simulated to demonstrate decision-making and signal-control
+                    behaviour.
+                </p>
+            </div>
+
+            <div class="modal-section">
+                <h3>Key Features</h3>
+                <ul>
+                    <li>Wireless communication between ambulance and junction units
+                        using ESP-NOW.</li>
+                    <li>Ambulance status, distance and speed monitoring.</li>
+                    <li>MissMinutes AI-based decision support with
+                        WAIT, PREPARE and PRIORITY states.</li>
+                    <li>Traffic-light transition and ambulance-road prioritization.</li>
+                    <li>Audible alerts and junction status monitoring.</li>
+                    <li>Python bridge and dashboard integration for monitoring.</li>
+                </ul>
+            </div>
+
+            <div class="modal-section">
+                <h3>Technologies Used</h3>
+                <div class="modal-tags">
+                    <span>ESP32</span>
+                    <span>ESP-NOW</span>
+                    <span>Embedded C++</span>
+                    <span>Python</span>
+                    <span>AI Decision Support</span>
+                    <span>ThingsBoard</span>
+                </div>
+            </div>
+
+            <div class="modal-section">
+                <h3>Project Status</h3>
+                <p>
+                    Prototype development and testing. NAV-AID is a proof of concept,
+                    not a deployed live-road traffic-control system.
+                </p>
+            </div>
+
+            <div class="modal-actions">
+                <a class="github-btn" href="https://github.com/padmesh77/NAV-AID"
+                   target="_blank" rel="noopener noreferrer">
+                    View Project on GitHub
+                </a>
+                <button class="view-btn secondary-btn" type="button" id="closeNavaidBottom">
+                    Close
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        (function () {
+            const modal = document.getElementById("navaidModal");
+            const modalContent = modal.querySelector(".modal-content");
+            const openButton = document.getElementById("openNavaid");
+            const closeButtons = [
+                document.getElementById("closeNavaid"),
+                document.getElementById("closeNavaidBottom")
+            ];
+            let previousFocus = null;
+
+            function openModal() {
+                previousFocus = document.activeElement;
+                modal.classList.add("is-open");
+                modal.setAttribute("aria-hidden", "false");
+                document.body.classList.add("modal-open");
+                modalContent.focus();
+            }
+
+            function closeModal() {
+                modal.classList.remove("is-open");
+                modal.setAttribute("aria-hidden", "true");
+                document.body.classList.remove("modal-open");
+                if (previousFocus) previousFocus.focus();
+            }
+
+            openButton.addEventListener("click", openModal);
+            closeButtons.forEach(function (button) {
+                button.addEventListener("click", closeModal);
+            });
+
+            modal.querySelector("[data-close-modal]").addEventListener("click", closeModal);
+
+            document.addEventListener("keydown", function (event) {
+                if (event.key === "Escape" && modal.classList.contains("is-open")) {
+                    closeModal();
+                }
+            });
+        })();
+    </script>
 
 </body>
 </html>
